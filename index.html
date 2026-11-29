@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>KUROKO - TankTrouble AI</title>
+<style>
+  body {
+    margin: 0;
+    background: #fafafa;
+    color: #222;
+    font: 17px/1.6 Georgia, "Times New Roman", serif;
+  }
+  main {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 40px 18px 60px;
+  }
+  h1 { font-size: 2em; margin: 0 0 4px; }
+  h2 { font-size: 1.25em; margin: 40px 0 8px; border-bottom: 1px solid #ddd; padding-bottom: 4px; }
+  .sub { color: #666; margin-top: 0; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.95em; }
+  td, th { text-align: left; padding: 6px 8px 6px 0; border-bottom: 1px solid #e3e3e3; vertical-align: top; }
+  th { font-weight: normal; color: #777; }
+  td.n { font-family: Consolas, Menlo, monospace; white-space: nowrap; }
+  small { color: #777; }
+  img { max-width: 100%; border: 1px solid #ccc; }
+  a { color: #1a4fbf; }
+  code { font-family: Consolas, Menlo, monospace; font-size: 0.9em; }
+  footer { margin-top: 48px; color: #888; font-size: 0.9em; }
+  .wrap { overflow-x: auto; }
+</style>
+</head>
+<body>
+<main>
+
+<h1>KUROKO</h1>
+<p class="sub">An AI I built that plays the browser game <a href="https://tanktrouble.com">TankTrouble</a>. Summer to fall 2026.</p>
+
+<p>TankTrouble is a two-player tank game in a maze where bullets bounce off the walls. KUROKO plays it by itself: it predicts where every bullet will ricochet, dodges, and shoots back. The goal is a bot that plays close to perfectly.</p>
+
+<h2>Results</h2>
+<div class="wrap">
+<table>
+  <tr><th>Opponent</th><th>Result</th><th>Rounds</th></tr>
+  <tr><td>Laika (the game's built-in AI), offline test</td><td class="n">7,134 W / 6 L / 60 D</td><td class="n">7,200</td></tr>
+  <tr><td>Laika, live in the real game<br><small>both losses were to power-ups, which it isn't trained on yet</small></td><td class="n">18 - 2</td><td class="n">20</td></tr>
+  <tr><td>My 3 hardest test bots<br><small>an aggressive rusher, a ricochet bot, and an older version of KUROKO</small></td><td class="n">96.4% wins</td><td class="n">9,600</td></tr>
+  <tr><td>Me</td><td class="n">40 - 1</td><td class="n">41</td></tr>
+</table>
+</div>
+
+<h2>Videos</h2>
+<p><a href="https://youtu.be/K7kqb7BN4sE">KUROKO vs Laika</a> (round 6 has a dodge through 10 bullets at once)<br>
+<a href="https://youtu.be/h4vbNfQQcZI">KUROKO vs me</a> (I'm on the arrow keys)</p>
+
+<h2>The developers</h2>
+<p>I messaged the TankTrouble developers through the game's "Message the laboratory" box and sent them the videos. Their replies:</p>
+<p><img src="lab-replies.png" alt="Messages with the TankTrouble Laboratory: 'We're intrigued... Better than Laika?', 'Send it here! We'll take both.', 'That's impressive. How'd you build it?'"></p>
+
+<h2>How it works</h2>
+<p><b>Physics.</b> I rebuilt the game's physics offline and compared it against recordings of real games until they matched exactly. It now predicts 99.6% of bullets to within a quarter of a unit one second ahead (a tank is 3 units wide).</p>
+<p><b>Neural network.</b> Trained on rented GPUs by playing a huge number of simulated rounds against itself and other bots. It decides where to move and when to shoot.</p>
+<p><b>Safety check.</b> Before every move it simulates the next 0.6 seconds of every bullet on the map and rules out any move that leads to certain death. That's what lets it get through bullet storms.</p>
+<p><b>Testing.</b> Every change plays thousands of rounds on cloud machines and only stays if it wins more. I went through dozens of versions this way. It also recognizes Laika and switches to a play style tuned against her.</p>
+<p>It only plays local matches on my own computer, never online against other people.</p>
+
+<h2>Next</h2>
+<p>Getting it to plan a few seconds ahead instead of mostly reacting, handling power-ups like the shotgun and homing missile, and training on the bullet storms that cause most of its remaining losses.</p>
+
+<footer>DeadAngle. Code is private, available on request.</footer>
+
+</main>
+</body>
+</html>
