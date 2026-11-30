@@ -5,72 +5,269 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>KUROKO - TankTrouble AI</title>
+<meta name="description" content="KUROKO, an AI that plays TankTrouble: predicts every ricochet, dodges bullet storms, and beats the game's own AI 7,134 to 6.">
+<meta property="og:title" content="KUROKO - TankTrouble AI">
+<meta property="og:description" content="An AI that plays TankTrouble by itself. 7,134 wins to 6 against the game's built-in AI.">
+<meta property="og:image" content="https://schwi-roll.github.io/Kuroko/media/storm-poster.jpg">
+<meta property="og:url" content="https://schwi-roll.github.io/Kuroko/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20x%3D%229%22%20y%3D%229%22%20width%3D%2214%22%20height%3D%2218%22%20rx%3D%222%22%20fill%3D%22%232f4fd6%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2218%22%20r%3D%225%22%20fill%3D%22%232f4fd6%22%20stroke%3D%22%231d1d1b%22%20stroke-width%3D%221.2%22%2F%3E%3Crect%20x%3D%2214.6%22%20y%3D%223%22%20width%3D%222.8%22%20height%3D%2212%22%20fill%3D%22%232f4fd6%22%2F%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
+  :root {
+    --paper: #fbfaf7;
+    --ink: #1d1d1b;
+    --soft: #6b6a64;
+    --rule: #dcd9d0;
+    --blue: #2f4fd6;   /* KUROKO's tank */
+    --red: #b8322a;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
   body {
     margin: 0;
-    background: #fafafa;
-    color: #222;
-    font: 17px/1.6 Georgia, "Times New Roman", serif;
+    background: var(--paper);
+    color: var(--ink);
+    font: 18px/1.62 "Source Serif 4", Georgia, "Times New Roman", serif;
   }
-  main {
-    max-width: 680px;
-    margin: 0 auto;
-    padding: 40px 18px 60px;
-  }
-  h1 { font-size: 2em; margin: 0 0 4px; }
-  h2 { font-size: 1.25em; margin: 40px 0 8px; border-bottom: 1px solid #ddd; padding-bottom: 4px; }
-  .sub { color: #666; margin-top: 0; }
-  table { border-collapse: collapse; width: 100%; font-size: 0.95em; }
-  td, th { text-align: left; padding: 6px 8px 6px 0; border-bottom: 1px solid #e3e3e3; vertical-align: top; }
-  th { font-weight: normal; color: #777; }
-  td.n { font-family: Consolas, Menlo, monospace; white-space: nowrap; }
-  small { color: #777; }
-  img { max-width: 100%; border: 1px solid #ccc; }
-  a { color: #1a4fbf; }
-  code { font-family: Consolas, Menlo, monospace; font-size: 0.9em; }
-  footer { margin-top: 48px; color: #888; font-size: 0.9em; }
-  .wrap { overflow-x: auto; }
+  main { max-width: 760px; margin: 0 auto; padding: 48px 20px 80px; }
+  h1 { font-size: 3rem; line-height: 1; margin: 0; letter-spacing: -0.01em; }
+  h2 { font-size: 1.4rem; margin: 64px 0 12px; }
+  h2 .n { font-family: "JetBrains Mono", Consolas, monospace; font-size: 0.8rem; color: var(--soft); font-weight: 400; margin-right: 10px; }
+  p { margin: 0 0 14px; }
+  .mono, td.n, .fig figcaption b { font-family: "JetBrains Mono", Consolas, monospace; }
+  .sub { color: var(--soft); margin: 10px 0 10px; font-size: 1.05rem; }
+  .present { margin: 0 0 26px; font: 0.9rem "JetBrains Mono", Consolas, monospace; }
+  .present span { color: var(--soft); }
+  a { color: var(--blue); text-underline-offset: 3px; }
+
+  .hero { margin: 0 -20px 8px; }
+  .hero video, .fig video, .fig img { width: 100%; height: auto; display: block; background: #e9e7e1; }
+  .hero figcaption, .fig figcaption { font-size: 0.88rem; color: var(--soft); padding: 8px 20px 0; }
+  .fig { margin: 18px 0 24px; }
+  .fig figcaption { padding: 8px 0 0; }
+  .fig figcaption b { color: var(--ink); font-weight: 600; font-size: 0.8rem; margin-right: 6px; }
+
+  .big { display: flex; flex-wrap: wrap; gap: 8px 40px; margin: 34px 0 6px; }
+  .big div { min-width: 0; }
+  .big .v { font-family: "JetBrains Mono", Consolas, monospace; font-size: 2.1rem; font-weight: 600; line-height: 1.1; display: block; }
+  .big .k { color: var(--soft); font-size: 0.92rem; }
+
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+  th, td { text-align: left; padding: 9px 12px 9px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  th { font-weight: 400; color: var(--soft); font-size: 0.85rem; }
+  td.n { white-space: nowrap; font-size: 0.88rem; }
+  td small { color: var(--soft); display: block; font-size: 0.85rem; }
+  tr.now td { background: #eef1fd; }
+
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .pair .fig { margin: 0; }
+  @media (max-width: 640px) { .pair { grid-template-columns: 1fr; } h1 { font-size: 2.4rem; } }
+
+  .legend { font: 0.85rem "JetBrains Mono", Consolas, monospace; color: var(--soft); }
+  .note { border-left: 3px solid var(--ink); padding: 2px 0 2px 16px; color: var(--soft); font-style: italic; }
+
+  /* replay player */
+  .replay { margin: 18px 0 8px; }
+  .replay .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .replay button { font: 500 0.82rem "JetBrains Mono", Consolas, monospace; background: transparent; color: var(--ink); border: 1px solid var(--rule); padding: 6px 10px; cursor: pointer; border-radius: 2px; }
+  .replay button[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .replay button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+  .replay .stage { display: flex; flex-direction: column; border: 1px solid var(--ink); background: #f4f2ec; }
+  .replay .stage .hud { order: -1; }
+  .replay canvas { display: block; width: 100%; }
+  .replay .hud { display: flex; border-bottom: 1px solid var(--rule); background: var(--paper); flex-wrap: wrap; gap: 4px 14px; padding: 6px 8px; font: 0.75rem "JetBrains Mono", Consolas, monospace; color: var(--soft); pointer-events: none; }
+  .replay .hud b { color: var(--ink); }
+  .replay .hud .st { margin-left: auto; }
+  .replay .hud .st[data-alert="1"] { color: var(--red); font-weight: 600; }
+  .replay canvas.danger { display: block; width: 100%; height: 44px; margin-top: 8px; cursor: pointer; border-bottom: 1px solid var(--ink); touch-action: none; }
+  .replay .dlabel { display: flex; justify-content: space-between; font: 0.72rem "JetBrains Mono", Consolas, monospace; color: var(--soft); margin-top: 3px; }
+  .replay .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 10px; font-size: 0.9rem; }
+  .replay .speeds { display: flex; gap: 4px; }
+  .replay input[type=range] { flex: 1 1 160px; min-width: 120px; accent-color: var(--ink); }
+  .replay label { font-family: "JetBrains Mono", Consolas, monospace; font-size: 0.82rem; display: flex; gap: 6px; align-items: center; }
+  .replay .caption { color: var(--soft); font-size: 0.9rem; margin-top: 10px; }
+  #aim { margin: 18px 0 20px; }
+  #aim canvas { display: block; width: 100%; border: 1px solid var(--ink); cursor: crosshair; touch-action: none; }
+  .aimnote { font-size: 0.9rem; color: var(--soft); margin-top: 8px; }
+  .aimnote b { color: var(--ink); font-family: "JetBrains Mono", Consolas, monospace; font-weight: 600; }
+  .key { font-family: "JetBrains Mono", Consolas, monospace; font-size: 0.85em; white-space: nowrap; }
+  .key.turret { color: #8a2a22; }
+  table.lab th { white-space: nowrap; padding-right: 14px; }
+  table.lab td.n { text-align: right; padding-right: 10px; }
+  .key.red { color: var(--red); } .key.blue { color: var(--blue); } .key.dash { color: var(--blue); text-decoration: underline dashed; text-underline-offset: 4px; }
+  footer { margin-top: 72px; padding-top: 16px; border-top: 1px solid var(--rule); color: var(--soft); font-size: 0.9rem; }
 </style>
 </head>
 <body>
 <main>
 
 <h1>KUROKO</h1>
-<p class="sub">An AI I built that plays the browser game <a href="https://tanktrouble.com">TankTrouble</a>. Summer to fall 2026.</p>
+<p class="sub">An AI I built that plays the browser game <a href="https://tanktrouble.com">TankTrouble</a> by itself. July to November 2026.</p>
+<p class="present"><a href="present.html">Watch the 90-second presentation</a> <span>(best full screen)</span></p>
 
-<p>TankTrouble is a two-player tank game in a maze where bullets bounce off the walls. KUROKO plays it by itself: it predicts where every bullet will ricochet, dodges, and shoots back. The goal is a bot that plays close to perfectly.</p>
+<figure class="hero">
+  <video src="media/storm.mp4" poster="media/storm-poster.jpg" autoplay muted loop playsinline></video>
+  <figcaption>Real game footage, not edited. KUROKO is the blue tank, against Laika, the game's own AI.</figcaption>
+</figure>
 
-<h2>Results</h2>
-<div class="wrap">
+<div class="big">
+  <div><span class="v">7,134 – 6</span><span class="k">vs Laika, offline test (60 draws)</span></div>
+  <div><span class="v">96.4%</span><span class="k">wins vs my 3 hardest test bots</span></div>
+  <div><span class="v">40 – 1</span><span class="k">vs me</span></div>
+</div>
+
+<h2><span class="n">01</span>Why I started</h2>
+<p>I started this project because I was heavily interested in a childhood game that was very endearing to me: TankTrouble. Partially inspired by certain animes, I chose to make a robot that plays the game perfectly. Some of this inspiration also came from Stockfish, an incredibly strong, cold, calculating chess engine.</p>
+
+<h2><span class="n">02</span>The dodge, slowed down</h2>
+<div class="pair">
+  <figure class="fig">
+    <video src="media/storm.mp4" poster="media/storm-poster.jpg" autoplay muted loop playsinline></video>
+    <figcaption><b>Fig. 1</b>Real speed.</figcaption>
+  </figure>
+  <figure class="fig">
+    <video src="media/storm-slow.mp4" poster="media/storm-poster.jpg" autoplay muted loop playsinline></video>
+    <figcaption><b>Fig. 2</b>The same 2.4 seconds at 1/4 speed.</figcaption>
+  </figure>
+</div>
+<p>Full matches: <a href="https://youtu.be/K7kqb7BN4sE">KUROKO vs Laika</a> (this storm is round 6) and <a href="https://youtu.be/h4vbNfQQcZI">KUROKO vs me</a>.</p>
+
+<h2><span class="n">03</span>Inside its head</h2>
+<p class="legend"><span class="key red">red</span> enemy bullets, next 0.6 s · <span class="key blue">blue</span> its own bullets · <span class="key dash">dashed</span> its planned escape</p>
+<div class="replay" id="replay" data-list="replays/index.json">
+  <div class="tabs" role="group" aria-label="Choose a round"></div>
+  <div class="stage">
+    <canvas aria-label="Replay of a round: KUROKO is the blue tank"></canvas>
+    <div class="hud"><span data-clock>0.00 s</span><span>bullets within 8 units: <b data-near>0</b></span><span class="st" data-state></span></div>
+  </div>
+  <canvas class="danger" aria-label="Bullets within 8 units of KUROKO over the round; click to jump"></canvas>
+  <div class="dlabel"><span>bullets within 8 units, whole round</span><span>click to jump</span></div>
+  <div class="controls">
+    <button type="button" data-play>Pause</button>
+    <span class="speeds" role="group" aria-label="Speed">
+      <button type="button" data-speed="1" aria-pressed="true">1×</button>
+      <button type="button" data-speed="0.5" aria-pressed="false">½×</button>
+      <button type="button" data-speed="0.25" aria-pressed="false">¼×</button>
+      <button type="button" data-speed="0.1" aria-pressed="false">⅒×</button>
+    </span>
+    <input type="range" min="0" max="1000" value="0" aria-label="Position in the round">
+    <label><input type="checkbox" id="show-predictions" checked> Show predictions</label>
+  </div>
+  <p class="caption"></p>
+</div>
+
+<h2><span class="n">04</span>Storm lab</h2>
+<p class="legend">Designed storms: fixed turrets (<span class="key turret">red diamonds</span>), up to 75 bullets in the air, survive 4 seconds. Same brain and thinking time as in real games. Each storm played once.</p>
+<div class="scroll">
+<table class="lab">
+  <tr><th>Bullets</th><td class="n">12</td><td class="n">18</td><td class="n">24</td><td class="n">30</td><td class="n">36</td><td class="n">42</td><td class="n">50</td><td class="n">60</td><td class="n">75</td></tr>
+  <tr><th>Swarms survived</th><td class="n">40/60</td><td class="n">31/60</td><td class="n">26/60</td><td class="n">23/60</td><td class="n">22/60</td><td class="n">19/60</td><td class="n">17/60</td><td class="n">15/60</td><td class="n">12/60</td></tr>
+  <tr><th>Walls survived</th><td class="n">29/60</td><td class="n">14/60</td><td class="n">6/60</td><td class="n">5/60</td><td class="n">3/60</td><td class="n">1/60</td><td class="n">0/60</td><td class="n">0/60</td><td class="n">0/60</td></tr>
+</table>
+</div>
+<p class="legend">Encircled: 6–10 turrets all around, every bullet arriving within the same 0.3 s.</p>
+<div class="scroll">
+<table class="lab">
+  <tr><th>Bullets</th><td class="n">up to 6</td><td class="n">7–9</td><td class="n">10–12</td><td class="n">13–16</td><td class="n">17+</td></tr>
+  <tr><th>Encircled survived</th><td class="n">41/75</td><td class="n">15/70</td><td class="n">4/67</td><td class="n">0/76</td><td class="n">0/192</td></tr>
+</table>
+</div>
+<p class="legend">Closest pass = the gap between the nearest bullet’s edge and KUROKO’s hull, measured every physics step.</p>
+<div class="replay" id="storm-lab" data-list="replays/lab.json">
+  <div class="tabs" role="group" aria-label="Choose a storm"></div>
+  <div class="stage">
+    <canvas aria-label="Replay of a designed storm: KUROKO is the blue tank, the red diamonds are turrets"></canvas>
+    <div class="hud"><span data-clock>0.00 s</span><span>bullets within 8 units: <b data-near>0</b></span><span class="st" data-state></span></div>
+  </div>
+  <canvas class="danger" aria-label="Bullets within 8 units of KUROKO over the storm; click to jump"></canvas>
+  <div class="dlabel"><span>bullets within 8 units, whole storm</span><span>click to jump</span></div>
+  <div class="controls">
+    <button type="button" data-play>Pause</button>
+    <span class="speeds" role="group" aria-label="Speed">
+      <button type="button" data-speed="1" aria-pressed="false">1×</button>
+      <button type="button" data-speed="0.5" aria-pressed="false">½×</button>
+      <button type="button" data-speed="0.25" aria-pressed="true">¼×</button>
+      <button type="button" data-speed="0.1" aria-pressed="false">⅒×</button>
+    </span>
+    <input type="range" min="0" max="1000" value="0" aria-label="Position in the storm">
+    <label><input type="checkbox" checked> Show predictions</label>
+  </div>
+  <p class="caption"></p>
+</div>
+
+<h2><span class="n">05</span>Results</h2>
+<div class="scroll">
 <table>
   <tr><th>Opponent</th><th>Result</th><th>Rounds</th></tr>
-  <tr><td>Laika (the game's built-in AI), offline test</td><td class="n">7,134 W / 6 L / 60 D</td><td class="n">7,200</td></tr>
-  <tr><td>Laika, live in the real game<br><small>both losses were to power-ups, which it isn't trained on yet</small></td><td class="n">18 - 2</td><td class="n">20</td></tr>
-  <tr><td>My 3 hardest test bots<br><small>an aggressive rusher, a ricochet bot, and an older version of KUROKO</small></td><td class="n">96.4% wins</td><td class="n">9,600</td></tr>
-  <tr><td>Me</td><td class="n">40 - 1</td><td class="n">41</td></tr>
+  <tr><td>Laika, the game's built-in AI<small>offline, power-ups off</small></td><td class="n">7,134 W · 6 L · 60 D</td><td class="n">7,200</td></tr>
+  <tr><td>Laika, live in the real game<small>both losses were to power-ups it isn't trained on yet</small></td><td class="n">18 – 2</td><td class="n">20</td></tr>
+  <tr><td>My 3 hardest test bots<small>an aggressive rusher, a ricochet specialist, an older version of KUROKO</small></td><td class="n">96.4% wins</td><td class="n">9,600</td></tr>
+  <tr><td>Me, playing my best</td><td class="n">40 – 1</td><td class="n">41</td></tr>
 </table>
 </div>
 
-<h2>Videos</h2>
-<p><a href="https://youtu.be/K7kqb7BN4sE">KUROKO vs Laika</a> (round 6 has a dodge through 10 bullets at once)<br>
-<a href="https://youtu.be/h4vbNfQQcZI">KUROKO vs me</a> (I'm on the arrow keys)</p>
+<h2><span class="n">06</span>How it works</h2>
+<p>I copied and recorded data from the actual TankTrouble site until my model of the game matched it 99.9% per bullet and trajectory, half a second ahead. I then used offline training, where results were at first very explosive, but then gradually came to a steep, slow bottleneck, or rather a plateau. After achieving an incredibly strong and stable bot, I ran it through self-training, where it would play against itself thousands and thousands of times on GPUs I rented on RunPod. Parts have been extremely expensive, but renting proved a very valuable and efficient method.</p>
+<p><b>The hardest part</b> was preventing deaths that were preventable in game, or the bot going into situations that were very sticky to get out of.</p>
+<p class="legend">Physics copy accuracy, measured in live games:</p>
+<div class="scroll">
+<table>
+  <tr><th>Looking ahead</th><th>Bullets predicted to within ¼ unit</th></tr>
+  <tr><td>0.25 s</td><td class="n">100.0%</td></tr>
+  <tr><td>0.5 s</td><td class="n">99.9%</td></tr>
+  <tr><td>1.0 s, after several bounces</td><td class="n">99.6%</td></tr>
+</table>
+</div>
+<p style="margin-top:12px">For scale, a tank is 3 units wide.</p>
+<div id="aim" data-maze="replays/bouncer-1118.json">
+  <canvas aria-label="Aim a shot: move the pointer to aim, click to fire"></canvas>
+  <p class="aimnote"><b>Try it.</b> Move your mouse over the maze to aim, click to fire. The line is the bullet's first 3 seconds, with a dot at each second. Bounces: <b data-bounces>0</b>. <span>(Simplified for the page: the real engine also handles wall corners exactly.)</span></p>
+</div>
 
-<h2>The developers</h2>
-<p>I messaged the TankTrouble developers through the game's "Message the laboratory" box and sent them the videos. Their replies:</p>
-<p><img src="lab-replies.png" alt="Messages with the TankTrouble Laboratory: 'We're intrigued... Better than Laika?', 'Send it here! We'll take both.', 'That's impressive. How'd you build it?'"></p>
+<h2><span class="n">07</span>Version log</h2>
+<p>Selected entries. Every number is from a test of 2,400+ rounds.</p>
+<div class="scroll">
+<table>
+  <tr><th>Version</th><th>Change</th><th>Measured effect</th></tr>
+  <tr><td class="n">v0.5–v1.0</td><td>Learned to read the game and predict bullets exactly<small>summer 2026</small></td><td class="n">ricochets predicted</td></tr>
+  <tr><td class="n">v1.9.6</td><td>Recognizes Laika and switches to a style tuned against her</td><td class="n">97.7% → 99.3%</td></tr>
+  <tr><td class="n">v2.2</td><td>Safety check on every move</td><td class="n">losses −61%</td></tr>
+  <tr><td class="n">v2.3</td><td>Watches where the enemy can shoot next</td><td class="n">losses −16%</td></tr>
+  <tr><td class="n">v2.4</td><td>Keeps 2 bullets in reserve</td><td class="n">losses −27%</td></tr>
+  <tr><td class="n">v2.5</td><td>Navigates the maze to find hiding opponents</td><td class="n">found 85% → 99%</td></tr>
+  <tr><td class="n">v2.6</td><td>Treats the enemy tank as an obstacle; remembers its last escape</td><td class="n">losses −28%</td></tr>
+  <tr><td class="n">v2.7</td><td>Stays strong on slower computers</td><td class="n">losses + draws −23% on a slow PC</td></tr>
+  <tr class="now"><td class="n">v2.8</td><td>Keeps 3 bullets in reserve<small>latest; same results as v2.7 vs the bots and Laika</small></td><td class="n">beats v2.7 57% – 43% head to head</td></tr>
+</table>
+</div>
 
-<h2>How it works</h2>
-<p><b>Physics.</b> I rebuilt the game's physics offline and compared it against recordings of real games until they matched exactly. It now predicts 99.6% of bullets to within a quarter of a unit one second ahead (a tank is 3 units wide).</p>
-<p><b>Neural network.</b> Trained on rented GPUs by playing a huge number of simulated rounds against itself and other bots. It decides where to move and when to shoot.</p>
-<p><b>Safety check.</b> Before every move it simulates the next 0.6 seconds of every bullet on the map and rules out any move that leads to certain death. That's what lets it get through bullet storms.</p>
-<p><b>Testing.</b> Every change plays thousands of rounds on cloud machines and only stays if it wins more. I went through dozens of versions this way. It also recognizes Laika and switches to a play style tuned against her.</p>
-<p>It only plays local matches on my own computer, never online against other people.</p>
+<h2><span class="n">08</span>The developers</h2>
+<p>I messaged the TankTrouble developers through the game's "Message the laboratory" box and sent them the videos.</p>
+<figure class="fig">
+  <img src="lab-replies.png" alt="Messages with the TankTrouble Laboratory: 'We're intrigued... Better than Laika?', 'Send it here! We'll take both.', 'That's impressive. How'd you build it?'">
+  <figcaption><b>Fig. 3</b>Their replies.</figcaption>
+</figure>
+<figure class="fig">
+  <img src="lab-replies-2.png" alt="My reply explaining the four parts of the bot">
+  <figcaption><b>Fig. 4</b>My answer to "How'd you build it?"</figcaption>
+</figure>
 
-<h2>Next</h2>
-<p>Getting it to plan a few seconds ahead instead of mostly reacting, handling power-ups like the shotgun and homing missile, and training on the bullet storms that cause most of its remaining losses.</p>
+<h2><span class="n">09</span>Along the way</h2>
+<p><b>Losing to my own bot.</b> Ironically, I felt very proud once I realized I couldn't beat this bot. In 41 games I only beat it once.</p>
+<p><b>The developers' reply.</b> When the developers sent “Better than Laika?” it was almost a funny question to me, because I knew my bot regularly beats Laika: 7,134 wins to 6 losses in my tests.</p>
+<p><b>What I learned.</b> I learned that programming, and bringing ideas like this to life, can be incredibly inspiring. It also taught me skills I'll keep using in STEM: testing ideas properly, measuring results, and not giving up when progress stalls.</p>
 
-<footer>DeadAngle. Code is private, available on request.</footer>
+<h2><span class="n">10</span>What's next</h2>
+<p>The next step needs to be preventing deaths and actually calculating several steps ahead. So far my bot has been a “react to this scenario” bot instead of one that actually thinks ahead. This is a significant problem, though I’ll work on it soon! Stockfish calculates the best move by looking at potential future moves and branches. Chess is quite different from TankTrouble, where everything is heavily reactive and depends on what is in front of you, but I think the thinking-ahead part of Stockfish can be taken and integrated here.</p>
+<p class="note">KUROKO only ever plays local matches on my own computer, never online against other people.</p>
+
+<footer>DeadAngle · 2026 · Code private, available on request.</footer>
 
 </main>
+<script src="replay.js"></script>
+<script src="aim.js"></script>
 </body>
 </html>

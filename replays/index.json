@@ -1,0 +1,22 @@
+[
+ {
+  "file": "replays/laika-942.json",
+  "title": "vs Laika · 10 bullets",
+  "caption": "Round 942 of 2,400 against Laika. Up to ten bullets in the air; at 2.1 s six of them are within 4 units of KUROKO (a tank is 3 units wide). It turns through the gap and wins."
+ },
+ {
+  "file": "replays/bouncer-1118.json",
+  "title": "vs ricochet bot · long fight",
+  "caption": "Round 1118 against my ricochet specialist, a bot built to bank shots off walls. A 15-second fight with up to 10 bullets bouncing around; the safety check overrides the network a dozen times."
+ },
+ {
+  "file": "replays/bouncer-471.json",
+  "title": "vs ricochet bot · crossfire",
+  "caption": "Round 471 against the ricochet specialist. Seven bullets within 6 units at 4.5 s, coming from both sides."
+ },
+ {
+  "file": "replays/mirror-1135.json",
+  "title": "vs itself · mirror match",
+  "caption": "Round 1135 of KUROKO against an identical copy of itself (grey). Both sides see every bullet coming, so fights last longer: ten bullets in the air, four of them within 4 units of the blue tank at 4.2 s."
+ }
+]

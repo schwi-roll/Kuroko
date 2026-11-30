@@ -1,0 +1,32 @@
+[
+ {
+  "file": "replays/ring-274.json",
+  "title": "surrounded: 12 bullets, 10 turrets",
+  "caption": "Encirclement test. 12 bullets from 10 turrets spread all the way around, every one arriving within the same 0.3 seconds. The widest way out is 87 degrees. Closest pass 0.057 units. With 10 to 12 bullets it survived 4 of 67 storms like this."
+ },
+ {
+  "file": "replays/ring-158.json",
+  "title": "surrounded: 10 bullets, 9 turrets",
+  "caption": "Encirclement test. 10 bullets from 9 turrets, all closing in at once; the widest gap between them is 81 degrees. Closest pass 0.065 units."
+ },
+ {
+  "file": "replays/lab-516.json",
+  "title": "75-bullet swarm",
+  "caption": "75 bullets from 3 turrets, tight swarms. At 0.8 s, 72 of them are within 8 units of KUROKO. It slides out of the convergence point and survives the full 4 seconds; closest pass 0.07 units."
+ },
+ {
+  "file": "replays/lab-325.json",
+  "title": "42 bullets, spread into walls",
+  "caption": "42 bullets fanned out wide from 2 turrets, so they arrive as walls instead of swarms. The hardest design it survived from this set: 1 of 60 at this size. Closest pass 0.064 units."
+ },
+ {
+  "file": "replays/lab-293.json",
+  "title": "36 bullets, 5 turrets",
+  "caption": "36 bullets from 5 turrets around the arena, spread wide, all arriving within 2.4 seconds. Closest pass 0.064 units."
+ },
+ {
+  "file": "replays/lab-194.json",
+  "title": "closest pass: 0.038 units",
+  "caption": "29 bullets from 6 turrets. At 1.66 s its safety check finds no move that is guaranteed safe; it gets through anyway, and the nearest bullet passes 0.038 units from the hull, about 1% of the tank's width."
+ }
+]
