@@ -1,6 +1,8 @@
 # KUROKO
 
-An AI I built that plays the browser game [TankTrouble](https://tanktrouble.com) by itself (July to November 2026).
+An AI I built that plays the browser game [TankTrouble](https://tanktrouble.com) by itself.
+
+Built by **Suhail Brahimi**. Designed on paper from May 2026, built from early June to November 2026.
 
 **Project page:** https://schwi-roll.github.io/Kuroko/
 **90-second presentation:** https://schwi-roll.github.io/Kuroko/present.html

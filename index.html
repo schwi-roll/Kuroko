@@ -38,6 +38,8 @@
   p { margin: 0 0 14px; }
   .mono, td.n, .fig figcaption b { font-family: "JetBrains Mono", Consolas, monospace; }
   .sub { color: var(--soft); margin: 10px 0 10px; font-size: 1.05rem; }
+  .byline { margin: 0 0 10px; color: var(--soft); font-size: 0.98rem; }
+  .byline b { color: var(--ink); font-weight: 600; }
   .present { margin: 0 0 26px; font: 0.9rem "JetBrains Mono", Consolas, monospace; }
   .present span { color: var(--soft); }
   a { color: var(--blue); text-underline-offset: 3px; }
@@ -105,7 +107,8 @@
 <main>
 
 <h1>KUROKO</h1>
-<p class="sub">An AI I built that plays the browser game <a href="https://tanktrouble.com">TankTrouble</a> by itself. July to November 2026.</p>
+<p class="sub">An AI I built that plays the browser game <a href="https://tanktrouble.com">TankTrouble</a> by itself.</p>
+<p class="byline">Built by <b>Suhail Brahimi</b> · designed on paper from May 2026, built from early June to November 2026</p>
 <p class="present"><a href="present.html">Watch the 90-second presentation</a> <span>(best full screen)</span></p>
 
 <figure class="hero">
@@ -264,7 +267,7 @@
 <p>The next step needs to be preventing deaths and actually calculating several steps ahead. So far my bot has been a “react to this scenario” bot instead of one that actually thinks ahead. This is a significant problem, though I’ll work on it soon! Stockfish calculates the best move by looking at potential future moves and branches. Chess is quite different from TankTrouble, where everything is heavily reactive and depends on what is in front of you, but I think the thinking-ahead part of Stockfish can be taken and integrated here.</p>
 <p class="note">KUROKO only ever plays local matches on my own computer, never online against other people.</p>
 
-<footer>DeadAngle · 2026 · Code private, available on request.</footer>
+<footer>Built by Suhail Brahimi (DeadAngle) · 2026 · Code private, available on request.</footer>
 
 </main>
 <script src="replay.js"></script>
